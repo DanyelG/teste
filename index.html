@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus List Pro - Versão Base Oficial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="user-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Gerenciar Perfis</h2>
+                <button id="close-modal" title="Fechar"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="user-list"></div>
+            <div id="new-user-section">
+                <hr>
+                <p>Novo perfil (Máx. 2):</p>
+                <div class="input-group-modal">
+                    <input type="text" id="newUserName" placeholder="Nome" maxlength="15">
+                    <button id="createBtn"><i class="fas fa-user-plus"></i></button>
+                </div>
+            </div>
+            <p id="limit-msg" class="hidden">Limite de 2 perfis atingido.</p>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <aside class="calendar-sidebar">
+            <div class="calendar-container">
+                <div class="calendar-nav">
+                    <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                    <div id="calendar-header"></div>
+                    <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </aside>
+
+        <main class="app-container">
+            <button id="switchUserBtn" class="user-config-btn" title="Configurar Perfil">
+                <i class="fas fa-user-cog"></i>
+            </button>
+
+            <header>
+                <div class="header-text">
+                    <h1 id="greeting">Olá!</h1>
+                    <div class="status-row">
+                        <p id="date-display"></p>
+                        <span id="task-counter">0 abertas</span>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="input-area-expanded">
+                <input type="text" id="taskInput" placeholder="O que vamos fazer hoje?" autocomplete="off">
+                <div class="input-row">
+                    <input type="date" id="taskDate">
+                    <button id="addBtn">ADICIONAR</button>
+                </div>
+            </div>
+
+            <ul id="taskList"></ul>
+            <div id="empty-state" class="hidden">🎉 Tudo limpo!</div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

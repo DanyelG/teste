@@ -1,0 +1,69 @@
+:root {
+    --primary: #6366f1;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f97316;
+    --bg: #0f172a;
+}
+
+body { font-family: 'Inter', sans-serif; background: var(--bg); display: flex; justify-content: center; min-height: 100vh; margin: 0; padding: 40px 20px; box-sizing: border-box; }
+.main-layout { display: flex; gap: 30px; width: 100%; max-width: 950px; align-items: flex-start; }
+
+.app-container { 
+    background: white; flex: 1; padding: 2.5rem; border-radius: 32px; 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4); position: relative; 
+}
+
+.user-config-btn {
+    position: absolute; top: 25px; right: 25px;
+    background: #f8fafc; color: var(--primary); border: 1px solid #e2e8f0;
+    width: 42px; height: 42px; border-radius: 12px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+}
+.user-config-btn:hover { transform: rotate(45deg); background: var(--primary); color: white; }
+
+.calendar-sidebar { width: 260px; }
+.calendar-container { background: white; padding: 20px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.calendar-nav button { background: none; border: none; cursor: pointer; color: var(--primary); }
+#calendar-header { font-weight: 800; font-size: 0.85rem; text-transform: capitalize; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.75rem; }
+.day { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; position: relative; color: #64748b; }
+.today { background: #eef2ff; color: var(--primary); font-weight: 800; }
+.has-task::after { content: ''; position: absolute; bottom: 3px; width: 5px; height: 5px; background: var(--warning); border-radius: 50%; }
+
+.header-text h1 { margin: 0; font-size: 1.8rem; color: #1e293b; letter-spacing: -1px; }
+.status-row { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+#task-counter { background: #fff7ed; color: var(--warning); padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; }
+
+.input-area-expanded { background: #f8fafc; padding: 18px; border-radius: 20px; margin: 25px 0; border: 1px solid #f1f5f9; }
+#taskInput { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; margin-bottom: 10px; outline: none; }
+#taskInput:focus { border-color: var(--primary); }
+.input-row { display: flex; gap: 8px; }
+#taskDate { flex: 1; border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px; outline: none; }
+#addBtn { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.75rem; }
+
+li { background: white; margin-bottom: 12px; padding: 15px; border-radius: 16px; border: 1px solid #f1f5f9; transition: 0.4s; }
+.task-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.task-text { flex: 1; font-weight: 500; color: #1e293b; }
+.task-actions { display: flex; gap: 5px; }
+.btn-action { width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.btn-check { background: #f0fdf4; color: var(--success); }
+.btn-edit { background: #eff6ff; color: var(--primary); }
+.btn-del { background: #fef2f2; color: var(--danger); }
+
+.edit-container { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.edit-actions { display: flex; gap: 5px; justify-content: flex-end; }
+.edit-input { padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+
+.fade-out-success { background: #dcfce7 !important; opacity: 0; transform: scale(0.9); }
+.fade-out-danger { background: #fee2e2 !important; opacity: 0; transform: translateX(30px); }
+
+.hidden { display: none !important; }
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:2000; backdrop-filter: blur(5px); }
+.modal-content { background: white; padding: 2rem; border-radius: 24px; width: 90%; max-width: 360px; }
+.user-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; display: flex; align-items: center; margin-bottom: 10px; cursor: pointer; }
+.user-name-clickable { flex: 1; padding: 12px 15px; font-weight: 600; }
+
+@media (max-width: 800px) { .main-layout { flex-direction: column-reverse; align-items: center; } .calendar-sidebar { width: 100%; } }
